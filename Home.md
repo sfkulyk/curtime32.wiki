@@ -23,33 +23,33 @@ Contact author: saboteur@saboteur.com.ua
 
 3.1 выполняем запись в лог файл с указанием даты запущенного. Имя лог-файла состоит из даты - день и месяц.
 
---- начало backup.bat ---
-curtime32 "Архивирование запущено в $T" /file d:\backup\$d$M.log
-rar a -r d:\backup\periodic.rar c:\base\*.*
-curtime32 "Архивирование завершено в $T$c==========" /file d:\backup\$d$M.log
----- конец backup.bat ---
+> --- начало backup.bat ---
+> curtime32 "Архивирование запущено в $T" /file d:\backup\$d$M.log
+> rar a -r d:\backup\periodic.rar c:\base\*.*
+> curtime32 "Архивирование завершено в $T$c==========" /file d:\backup\$d$M.log
+> ---- конец backup.bat ---
 
 3.2 выполняем архивацию файлов базы данных в архив, с именем, состоящим из года, месяца и дня выполнения архивации
-curtime32 "rar.exe a -r d:\Backup_$y$M$d.rar c:\bases\*.*" /exec >>backup.log
+> curtime32 "rar.exe a -r d:\Backup_$y$M$d.rar c:\bases\*.*" /exec >>backup.log
 
 3.3 Поддержка перенаправления ввода:
-echo Сегодня у нас $V|curtime32
-type text.txt|curtime32
+> echo Сегодня у нас $V|curtime32
+> type text.txt|curtime32
 
 ## 4. Справка по использованию:
 
 При запуске программы без аргументов, она будет ожидать ввода данных из STDIN. Перенаправление поддерживается.
 
-curtime32.exe arg1 arg2 arg3... argn [> >> output]
+> curtime32.exe arg1 arg2 arg3... argn [> >> output]
 
 output - может быть файл или другой поток, если не указан - на экран.
 аргументы можно заключать в кавычки, аргументы без кавычек объединяются, отделяясь друг от друга ОДНИМ пробелом, то есть
-curtime32 arg1 arg2 = "arg1 arg2"
-curtime32 arg1 arg2 = "arg1 arg2"
-curtime32 "arg1 arg2" = "arg1 arg2"
+> curtime32 arg1 arg2 = "arg1 arg2"
+> curtime32 arg1 arg2 = "arg1 arg2"
+> curtime32 "arg1 arg2" = "arg1 arg2"
 
 можно перенаправлять в curtime из другой программы, например из echo
-echo arg | curtime32.exe
+> echo arg | curtime32.exe
 
 ### Справка по аргументам:
 -h - вывод справки по макросам
@@ -95,10 +95,11 @@ $u - Конвертирование времени из unix-like вида в л
 Функция не до конца проверена. Например время показывается не региональное (например +2 часа), а по Гринвичу.
 
 ### Примеры:
->curtime32 "$u0$Y $M $d $h:$m:$s"
-1970 01 01 00:00:00
->curtime32.exe $u113025982$w $j $d $h:$m:$s $Y
-Wed Aug 01 04:06:22 1973
+> >curtime32 "$u0$Y $M $d $h:$m:$s"
+> 1970 01 01 00:00:00
+> >curtime32.exe $u113025982$w $j $d $h:$m:$s $Y
+> Wed Aug 01 04:06:22 1973
+
 $+xy - изменить выводимую дату/время
 $-xy - изменить выводимую дату/время
 x - от 0 до 32000
